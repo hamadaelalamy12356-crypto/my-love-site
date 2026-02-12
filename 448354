@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل عيد حب وزوزتي معايا</title>
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  color: #4b0082;
+  margin: 0;
+  padding: 20px;
+}
+#content { display: none; margin-top: 20px; }
+img, video { border-radius: 15px; max-width: 300px; margin: 10px auto; display: block; }
+.counter { font-size: 20px; margin: 15px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.counter div { background: #d63384; color: white; padding: 10px 15px; border-radius: 10px; font-size: 18px; min-width: 70px; }
+h1,h2,h3,p { color: #4b0082; }
+input { padding: 10px; font-size: 16px; margin-top: 10px; border-radius: 10px; border: 2px solid #d63384; text-align: center; }
+button { padding: 10px 20px; margin-top: 10px; border-radius: 10px; background-color: #d63384; color: white; border: none; cursor: pointer; }
+button:hover { background-color: #a02060; }
+.password-container { margin-top: 50px; }
+.romantic-heart { font-size: 50px; margin-bottom: 20px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.hint { font-size: 14px; margin-top: 10px; color: #800080; font-style: italic; }
+.apology { font-size: 16px; color: #800080; margin-bottom: 10px; }
+#media-display { touch-action: pan-y; position: relative; }
+#media-caption { font-size: 16px; color: #4b0082; margin-bottom: 5px; }
+#message-box { display: none; background: rgba(255,182,193,0.2); padding: 15px; border-radius: 15px; margin-top: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="password-container">
+  <div class="romantic-heart">💖</div>
+  <h1>كل عيد حب وزوزتي معايا</h1>
+  <div class="apology">للّكتكوته اللي زعلانة مني أنا آسف 💖</div>
+  <input type="password" id="passwordInput" placeholder="كلمة السر">
+  <br>
+  <button onclick="checkPassword()">دخول</button>
+  <div class="hint">اكتبي يوم اجمل صدفه ف حياتك</div>
+</div>
+
+<div id="content">
+
+  <!-- الأغنية -->
+  <audio controls autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+    متصفحك لا يدعم تشغيل الصوت.
+  </audio>
+
+  <!-- الصور باللمس للتغيير -->
+  <div id="media-caption">اضغطي أقلبي بإيدك الحلوة وشوفي الباقي</div>
+  <div id="media-display"></div>
+
+  <!-- الفيديو -->
+  <div id="video">
+    <video src="video.mp4" controls></video>
+  </div>
+
+  <!-- العدّاد في مربعات -->
+  <div class="counter">
+    <div id="days">0 يوم</div>
+    <div id="hours">0 س</div>
+    <div id="minutes">0 د</div>
+    <div id="seconds">0 ث</div>
+  </div>
+
+  <!-- الوصف مباشرة -->
+  <p>
+    بموت ونت بعيد عني… وكل يوم بحس إن قلبي اختارك أنت بس، وجودك جنبي هو السعادة والأمان، ضحكتك بتنور أيامي، وحبك مالي قلبي كله. كل سنة وإنتِ فرحتي وحلمي الجميل، بحبك أكتر من أي حاجة في الدنيا 💖❤️
+  </p>
+
+  <!-- الرسالة الكبيرة تظهر عند الضغط -->
+  <h3 style="cursor:pointer; color:#d63384;" onclick="toggleMessage()">اضغطي أقلبي ❤</h3>
+  <div id="message-box">
+    مش مجرد كلام… دي حقيقة فعلاً 💖<br>
+    بنوتي قلب بابا<br>
+    من يوم ما عرفتك وحياتي اتغيرت للأحلى.<br>
+    كل لحظة معاك بتحسني بالأمان والسعادة،<br>
+    وابتسامتك بتنور أيامي مهما كانت الأيام صعبة.<br>
+    كل كلمة حب في قلبي ليكي مش كفاية تعبر عن شعوري،<br>
+    كل ثانية بفتكر فيها ضحكتك ودفء حضنك بحس إني أسعد إنسان على الأرض.<br>
+    انتي مش بس حبيبتي، انتي صحبتي وسندي وروحي ونور عيوني،<br>
+    معاك الحياة أحلى، والوقت بيعدي أسرع وأنا معاك،<br>
+    وكل ثانيه  بحبك أكتر وأكتر، و مستحيل يوم يمر من غير ما أفكر فيكي.<br>
+    بحبك يا أغلى حاجة في حياتي<br>
+    احلي زوزا ف الدنيا  💖❤️💕
+  </div>
+
+</div>
+
+<script>
+// كلمة السر
+const password = "13/3/2025";
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value;
+  if(input === password){
+    document.getElementById("content").style.display = "block";
+  } else {
+    alert("كلمة السر خاطئة!");
+  }
+}
+
+// العدّاد Live في مربعات
+const startDate = new Date("2025-03-13T00:00:00");
+function updateCounter() {
+  const now = new Date();
+  let diff = now - startDate;
+  let days = Math.floor(diff / (1000*60*60*24));
+  let hours = Math.floor((diff / (1000*60*60)) % 24);
+  let minutes = Math.floor((diff / (1000*60)) % 60);
+  let seconds = Math.floor((diff / 1000) % 60);
+  document.getElementById("days").innerText = `${days} يوم`;
+  document.getElementById("hours").innerText = `${hours} س`;
+  document.getElementById("minutes").innerText = `${minutes} د`;
+  document.getElementById("seconds").innerText = `${seconds} ث`;
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+// الصور باللمس للتغيير
+const mediaItems = [
+  'photo1.jpg',
+  'photo2.jpg',
+  'photo3.jpg',
+  'photo4.jpg',
+  'photo5.jpg'
+];
+let currentIndex = 0;
+const mediaDisplay = document.getElementById("media-display");
+
+function showMedia() {
+  mediaDisplay.innerHTML = `<img src="${mediaItems[currentIndex]}" alt="صورة">`;
+}
+
+mediaDisplay.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % mediaItems.length;
+  showMedia();
+});
+
+showMedia();
+
+// الرسالة toggle
+function toggleMessage() {
+  const box = document.getElementById("message-box");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+</script>
+</body>
+</html>
